@@ -1,114 +1,114 @@
 # comfyui-portrait-gallery
 
-**简体中文** · [English](README.en.md)
+**English** · [README.en.md](README.en.md)
 
-支持旧画布和 **Nodes 2.0**（ComfyUI 前端 1.57.4 实测），包括浏览选图、预览、骰子和锁定。更新后请强制刷新页面加载新版前端脚本。
+Supports both the legacy canvas and **Nodes 2.0** (tested with ComfyUI frontend 1.57.4), including image browsing, previews, the dice and locking. After updating, hard-refresh the page (Ctrl+Shift+R) to load the new frontend scripts.
 
-ComfyUI 本地中文人像图库节点，提供与 `ai-portrait-gallery-zh` 一致的暖色画廊展示。包含 **1,499 张 PNG 原图和 1,499 张 WebP 缩略图**：893 张正脸、606 张造型，支持类型、发型长度、50 种风格、中文/日文/ID 搜索、收藏与大图预览。
+A local ComfyUI portrait reference gallery node that provides the same warm gallery display as `ai-portrait-gallery-zh`. It contains **1,499 PNG originals and 1,499 WebP thumbnails**: 893 front-face portraits and 606 styling references. It supports type and hair-length filters, 50 styles, Chinese, Japanese and ID search, favorites, and large-image previews.
 
-![在 ComfyUI 内搜索并选择人像](docs/gallery-selection.png)
-
-
-
-## 每次运行随机：独立节点
-
-添加 **image → Portrait Gallery → Random Portrait Gallery 随机人像图库**，将 `image` 接入后续工作流或 Preview Image。未锁定时每次执行会重新随机抽取一张原图。`origin` 可选 `all`（全部）、`builtin`（内置）或 `user`（自定义）。默认范围包含正脸、造型及自定义人像；不假定不同条目属于同一人物。
-
-原 **PortraitGallery** 保留原有必填输入及前 6 个输出，新增可选 `language` 输入，并在最后追加 `portrait` 名称输出。随机节点使用相同的 7 个输出。所有数据对应同一张实际抽中的素材；执行后显示编号和预览。两个节点的 `language` 同时控制界面、详情、描述及 `portrait` 名称输出；英文模式使用已收录的英文元数据。
-
-点击 **🎲 随机**，无需运行工作流即可按节点的来源和人像类型筛选抽取并预览人像；有多个候选时避开当前图片。打开 **🔒 锁定随机** 后，骰子禁用，后续运行固定使用当前 `portrait_id` 对应的图片与全部输出，锁定状态和编号随工作流保存。请先点击骰子或运行一次再锁定。锁定后修改筛选不会改变当前图片；原图缺失或已清理时会明确报错，不会自动改抽其他图片。
-
-解锁后恢复每次运行随机，运行抽样可能偶然重复。未锁定的手动预览不固定下一次运行的选择。缺失或已清理的原图不会进入随机池；无可用图片时明确报错。节点不会自行启动或追加工作流任务。
+![Search and select a portrait inside ComfyUI](docs/gallery-selection.png)
 
 
-导入 [随机人像预览示例](example_workflows/random_portrait_preview.json)，附同名 API 工作流。
 
-随机姿势新增可选 `pose_system`（体系）和 `angle`（视角）；随机人像新增 `section`（`face` / `styling` / `custom`）。这些筛选默认 `all`，旧随机流程行为不变。
+## Random on every run: a separate node
 
-![独立随机人像节点实测](docs/random-node.png)
+Add **image → Portrait Gallery → Random Portrait Gallery** and connect `image` to the next step of your workflow or to Preview Image. While unlocked, each execution draws a new original image. `origin` can be `all`, `builtin` or `user`. The default pool includes front-face portraits, styling references and custom portraits; different entries are not assumed to show the same person.
 
+The original **PortraitGallery** keeps its required inputs and its first 6 outputs, adds an optional `language` input, and appends a `portrait` name output at the end. The random node uses the same 7 outputs. All data refers to the same image that was actually drawn; after execution the node shows the number and a preview. In both nodes, `language` controls the interface, details, descriptions and the `portrait` name output together; English mode uses the English metadata that is already included.
 
-## 单张上传自定义人像
+Click **🎲 Random** to draw and preview a portrait using the node's source and portrait-type filters, without running the workflow. When there are several candidates, the current image is avoided. Turn on **🔒 Lock random** and the dice is disabled; later runs keep using the image for the current `portrait_id` and all of its outputs. The lock state and number are saved with the workflow. Click the dice or run once before locking. After locking, changing the filters does not change the current image; if the original is missing or was cleaned up, a clear error is raised instead of drawing another image automatically.
 
-1. 在独立图库或节点内嵌图库的顶部点击 **上传人像**。
-2. 选择一张现成参考图，查看预览，填写名称。另一语言名称可选；未填写时沿用已有名称，不自动翻译。顶部 **中文 / English** 切换整张图库页面、筛选项、详情、帮助和上传控件，并同步节点的文本输出语言；切换后重新运行以更新输出。
-3. 点击 **保存到图库**。成功后切换到“自定义”来源，清除分类、搜索等筛选，并打开新素材的大图。
-4. 在大图中点击 **使用此人像 → ComfyUI**，写回当前节点；上传和选择都不会自动运行或排队。
-
-参考类型可选：未分类、正脸或造型；发长可选，默认未分类。不补造来源人物编号、原始日文描述或人物配对关系。
-
-支持静态 PNG、JPEG、WebP，一次一张，限制 **20 MiB、3200 万像素**。服务端检查实际内容，拒绝动画、损坏图片和越界路径。完整图片转为 PNG，保留尺寸和透明度；生成 800×1000 内的 WebP 预览、400×500 内的 WebP 缩略图。节点 IMAGE 输出的透明部分合成白色。上传仅导入图片，**不自动提取、抠图、去背景或修改人物**。自定义上传暂不含批量导入、编辑和删除；内置素材可通过编辑功能删除或替换。
-
-自定义数据保存在 **`ComfyUI/user/portrait_gallery/`**，独立于节点代码与内置素材；升级代码不会覆盖：
-
-- `data/custom.json`：稳定 `u-` + UUID 编号、中英文名称、分类、原文件名、尺寸、上传时间和校验值。
-- img/full/（PNG）、img/preview/（WebP）、img/thumb/（WebP）：完整图、预览与缩略图，按同一编号对应。
-- 备份时请单独备份此用户目录。本地 ComfyUI 服务的客户端共享该库，没有账号或多用户权限隔离。
-- 可用 `COMFYUI_PORTRAIT_GALLERY_USER_LIBRARY` 指定其他持久化、可写且容器内可见的目录。
-
-新增 **全部来源 / 内置 / 自定义** 筛选与独立数量统计；缺少内置索引时仍可上传与使用自定义素材。保留现有 **6 个输出**、旧编号和连线兼容；自定义编号用于 `portrait_id`，`source_id` 元数据为空，不冒用原站编号。
-
-接口：`POST /portrait_gallery/upload`，multipart 字段 `image`、`name`，可选 `other_name`、`language`（zh/en）, `section`（custom/face/styling）、`hair`（unknown/short/medium/medium-long/long）。成功返回201及 `record`、包含 `records` 和 `meta` 的 `catalog`；失败返回错误代码。索引加锁并原子替换，失败回滚本次新文件。`GET /portrait_gallery/catalog` 保持数组格式，并增加 `origin=builtin/user`；`GET /portrait_gallery/meta` 提供数量与缺失状态。图片接口只读取索引中登记的文件。
-
-![自定义上传预览与名称表单](docs/custom-upload-form.png)
-
-![自定义素材大图](docs/custom-upload-selected.png)
+After unlocking, each run draws randomly again, so a run may repeat a choice by chance. An unlocked manual preview does not fix the selection of the next run. Missing or cleaned-up originals are excluded from the random pool; if no usable image is available, a clear error is raised. The node does not start or add workflow tasks on its own.
 
 
-## 安装与使用
+Import [the random portrait preview example](example_workflows/random_portrait_preview.json); a matching `.api.json` workflow is included.
 
-1. 在 `ComfyUI/custom_nodes/` 执行 `git clone https://github.com/wangweihong/comfyui-portrait-gallery.git`，或将整个节点文件夹放入该目录，保留 `library/` 素材库；重启 ComfyUI 并刷新浏览器。仓库包含全部素材，首次克隆约需下载 4.55 GiB 图片，无需再上传或解压部署 ZIP。
-2. 添加 **image → Portrait Gallery → Portrait Gallery 人像图库**。
-3. 点击 **浏览人像图库 · 正脸 / 造型 / 发型 / 搜索**。
-4. 浏览或搜索，打开大图，点击 **使用此人像 → ComfyUI**。选择只写回当前节点，不自动运行。
-5. 节点显示所选 PNG 原图。将 `image` 输出连接到图像参考工作流，手动点击运行。
+The random pose node also accepts optional `pose_system` (system) and `angle` (viewing angle) filters; the random portrait node accepts a `section` filter (`face` / `styling` / `custom`). These filters default to `all`, so existing random workflows behave as before.
 
-`example_workflows/portrait_gallery_preview.json` 是可直接导入的原图预览与保存流程。所有示例均附同名 `.api.json`。
+![Standalone random portrait node, tested](docs/random-node.png)
 
-素材、元数据和页面均从本地读取，没有统计或运行时下载。人像与造型是原站独立集合，不代表同一人物成对对应。原站没有风格描述的记录不补造内容。
 
-## 输出
+## Upload one custom portrait
 
-| 输出 | 类型 | 内容 |
+1. Click **Upload portrait** at the top of the standalone gallery or of the gallery embedded in a node.
+2. Choose one ready reference image, check the preview and enter a name. The name in the other language is optional; if it is left empty, the existing name is used and nothing is translated automatically. The **中文 / English** switch at the top changes the whole gallery page, filters, details, help and upload controls, and also the node's text output language. After switching, run the workflow again to update the outputs.
+3. Click **Save to gallery**. On success the view switches to the "Custom" source, clears the category, search and other filters, and opens the large view of the new asset.
+4. In the large view, click **Use this portrait → ComfyUI** to write it back to the current node. Uploading and selecting never run or queue the workflow automatically.
+
+The reference type can be set to uncategorized, front face or styling; hair length is optional and defaults to uncategorized. Source portrait IDs, original Japanese descriptions and identity pairings are not invented.
+
+Only static PNG, JPEG and WebP files are supported, one at a time, limited to **20 MiB and 32 million pixels**. The server checks the actual content and rejects animations, damaged images and out-of-bounds paths. The full image is converted to PNG, keeping its size and transparency. A WebP preview within 800×1000 and a WebP thumbnail within 400×500 are generated. Transparent areas of the node's IMAGE output are composited onto white. Upload only imports the image: it does **not automatically extract, cut out, remove the background or modify the person**. Custom upload does not yet support batch import, editing or deletion; built-in assets can be deleted or replaced through the edit function.
+
+Custom data is saved in **`ComfyUI/user/portrait_gallery/`**, separate from the node code and the built-in assets, so updating the code does not overwrite it:
+
+- `data/custom.json`: stable `u-` + UUID IDs, Chinese and English names, category, original file name, dimensions, upload time and checksum.
+- img/full/ (PNG), img/preview/ (WebP), img/thumb/ (WebP): the full image, the preview and the thumbnail, matched by the same ID.
+- Back up this user directory separately. The clients of the local ComfyUI service share this library; there is no account or multi-user permission isolation.
+- `COMFYUI_PORTRAIT_GALLERY_USER_LIBRARY` can point to another persistent, writable directory that is visible inside the container.
+
+New **All sources / Built-in / Custom** filters and separate counts were added. Without the built-in index, custom assets can still be uploaded and used. The `portrait_id` for custom assets is the new stable ID, and `source_id` metadata is empty so that no original site ID is reused. The existing 6 outputs, old IDs and wire connections stay compatible.
+
+API: `POST /portrait_gallery/upload` takes multipart fields `image` and `name`, and optional `other_name`, `language` (zh/en), `section` (custom/face/styling) and `hair` (unknown/short/medium/medium-long/long). On success it returns 201 with `record`, and a `catalog` containing `records` and `meta`; on failure it returns an error code. The index is locked and replaced atomically, and a failed upload rolls back the new files. `GET /portrait_gallery/catalog` keeps its array format and adds `origin=builtin/user`; `GET /portrait_gallery/meta` provides counts and the missing-state. Image endpoints only read files registered in the index.
+
+![Custom upload preview and name form](docs/custom-upload-form.png)
+
+![Custom asset large view](docs/custom-upload-selected.png)
+
+
+## Install and use
+
+1. In the `ComfyUI/custom_nodes/` directory, run `git clone https://github.com/wangweihong/comfyui-portrait-gallery.git`, or copy the whole node folder into that directory and keep the `library/` asset library; then restart ComfyUI and refresh the browser. The repository includes all assets; the first clone downloads about 4.55 GiB of images. There is no need to upload or unpack a deployment ZIP.
+2. Add the **image → Portrait Gallery → Portrait Gallery** node.
+3. Click **Browse portrait gallery · front face / styling / hair / search**.
+4. Browse or search, open a large image, and click **Use this portrait → ComfyUI**. The selection is written back to the current node only and does not run automatically.
+5. The node shows the selected PNG original. Connect the `image` output to an image-reference workflow and run it manually.
+
+`example_workflows/portrait_gallery_preview.json` is a ready-to-import preview and save flow for original images. Every example has a matching `.api.json` file with the same name.
+
+Assets, metadata and pages are all read locally; there are no statistics and no runtime downloads. Portraits and styling references are separate collections from the original site and do not represent paired images of the same person. Records without a style description on the original site are not filled in with invented content.
+
+## Output
+
+| Output | Type | Content |
 | --- | --- | --- |
-| image | IMAGE | 完整 PNG 原图，RGB，透明处合成白色，保持原尺寸 |
-| width / height | INT | 输出宽高 |
-| portrait_id | STRING | 选定人像 ID |
-| description | STRING | 当前语言的参考类型、发型及原站已有的风格描述 |
-| section | STRING | 正脸参考 / 造型参考 |
+| image | IMAGE | Full PNG original, RGB, transparent areas composited onto white, original size kept |
+| width / height | INT | Output width and height |
+| portrait_id | STRING | Selected portrait ID |
+| description | STRING | Reference type, hair length and any style description from the original site, in the current language |
+| section | STRING | Front-face reference / styling reference |
 
-高级：环境变量 `COMFYUI_PORTRAIT_GALLERY_LIBRARY` 可指定其他完整图库根目录。服务端仅允许索引中登记的图片，拒绝路径穿越、未知 ID 和指向图库外的符号链接。
+Advanced: the environment variable `COMFYUI_PORTRAIT_GALLERY_LIBRARY` can point to another complete library root. The server only allows images registered in the index, and rejects path traversal, unknown IDs and symbolic links that point outside the library.
 
-## Qwen Image 2.1 · 换脸换装与姿态编辑
+## Qwen Image 2.1 · face and outfit swap with pose editing
 
-旧工作流已直接替换并按实际功能命名，不再沿用错误的 MOSS 名称。
+The old workflows were replaced directly and renamed to match what they actually do. The MOSS name is no longer used.
 
-| 工作流 | 可视化 JSON | API JSON | 作用 |
+| Workflow | Visual JSON | API JSON | Purpose |
 | --- | --- | --- | --- |
-| 01 两阶段换脸换装与姿态编辑 | [导入](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json) | [API](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.api.json) | 第一阶段换脸换装，第二阶段通过PoseStudio V2迁移姿势 |
-| 02 三图换脸换装 | [导入](example_workflows/02_QwenImage2.1_换脸换装_三图参考.json) | [API](example_workflows/02_QwenImage2.1_换脸换装_三图参考.api.json) | 图1原人物、图2服装、图3目标人像，一次采样完成 |
+| 01 Two-stage face and outfit swap with pose editing | [Import](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.json) | [API](example_workflows/01_QwenImage2.1_换脸换装与姿态编辑_两阶段.api.json) | Stage 1 swaps face and outfit; stage 2 transfers the pose through PoseStudio V2 |
+| 02 Three-image face and outfit swap | [Import](example_workflows/02_QwenImage2.1_换脸换装_三图参考.json) | [API](example_workflows/02_QwenImage2.1_换脸换装_三图参考.api.json) | Image 1 original person, image 2 costume, image 3 target portrait; one sampling pass |
 
-01 需要同时安装 pose、portrait、costume 三个图库；02 只需要 portrait 和 costume。请先将[附带原人物图](example_workflows/assets/h3_bfs_original_teal_character_20261014.png)复制到 `ComfyUI/input/`，或在 Load Image 中选择自己的参考图。模型路径、参考职责和测试范围见[完整指南](example_workflows/qwen21_gallery_workflows.md)。
+01 requires the pose, portrait and costume galleries at the same time; 02 only needs the portrait and costume galleries. First copy the [bundled original person image](example_workflows/assets/h3_bfs_original_teal_character_20261014.png) to `ComfyUI/input/`, or choose your own reference image in Load Image. For the model paths, the role of each reference and the test scope, see the [full guide](example_workflows/qwen21_gallery_workflows.md).
 
-01 保留已经成功的第一阶段配置。第二阶段使用**图1姿势图库线稿、图2第一阶段解码成图**，仅第二阶段模型分支加载 QI2.1 PoseStudio V2 LoRA（强度1）。25步、CFG1、Euler/simple、固定种子2026103002。完整链路已实测，第一阶段输出与修复前结果的RGB像素完全相同；P003的背侧转身、回头和扶腰已跟随。其他姿势、手指与服装背面细节仍需检查。
+01 keeps the stage 1 configuration that already worked. Stage 2 uses **image 1 pose gallery line art and image 2 the stage 1 decoded result**, and only the stage 2 model branch loads the QI2.1 PoseStudio V2 LoRA (strength 1). 25 steps, CFG 1, Euler/simple, fixed seed 2026103002. The full chain was tested: the stage 1 output has exactly the same RGB pixels as the result before the fix. The P003 rear-facing turn, looking back and hand-on-hip pose were followed. Other poses, fingers and back-side costume details still need checking.
 
-![第一阶段人物与服装替换](docs/images/qwen21_gallery/stage1.png)
+![Stage 1 person and costume replacement](docs/images/qwen21_gallery/stage1.png)
 
-![第二阶段姿势编辑](docs/images/qwen21_gallery/stage2.png)
+![Stage 2 pose editing](docs/images/qwen21_gallery/stage2.png)
 
-新增 `portrait` STRING 输出位于最后，返回当前语言的人像名称。
+A new `portrait` STRING output has been added at the end; it returns the portrait name in the current language.
 
-## 本地素材与维护
+## Local assets and maintenance
 
-`library/data/` 为原始及中文清单，`library/img/full/` 为 PNG，`library/img/thumb/` 为 WebP，`library/SOURCE.json` 记录来源。原图与缩略图共约 4.55 GiB；本机安装优先使用硬链接共享已有素材，不额外复制部署 ZIP 或 `dist/`。
+`library/data/` holds the original and Chinese manifests, `library/img/full/` holds the PNG files, `library/img/thumb/` holds the WebP files, and `library/SOURCE.json` records the source. The original images and thumbnails total about 4.55 GiB. For a local install, prefer hard links to share existing assets rather than copying a deployment ZIP or `dist/`.
 
-如果素材目录缺失，可从已经完整下载的项目补齐：
+If the asset directory is missing, it can be restored from a project that has already been fully downloaded:
 
 ```bash
-python3 scripts/install_library.py --source /绝对路径/ai-portrait-gallery-zh
+python3 scripts/install_library.py --source /absolute/path/to/ai-portrait-gallery-zh
 ```
 
-依赖直接使用 ComfyUI 自带的 Pillow、NumPy、PyTorch、aiohttp，无额外推理模型依赖。
+Dependencies use the Pillow, NumPy, PyTorch and aiohttp that come with ComfyUI. There are no extra inference-model dependencies.
 
 ```bash
 python3 -m unittest discover -s tests -v
@@ -116,24 +116,24 @@ node --check web/portrait_gallery.js
 node --check web/app.mjs
 ```
 
-图片与元数据来源：[AI モデル顔データベース](https://ai-portrait-gallery.pages.dev/)，原作者 [あぎ](https://x.com/agi_aibusi)。完整来源和适用范围见 `THIRD_PARTY_NOTICES.md`；独立代码的 MIT 许可不改变第三方素材条款。
+Image and metadata source: [AI モデル顔データベース](https://ai-portrait-gallery.pages.dev/), original author [あぎ](https://x.com/agi_aibusi). See `THIRD_PARTY_NOTICES.md` for the full source and scope of use. The MIT license for the independent code does not change the terms that apply to third-party assets.
 
 ```bash
 node --test tests/test_random_frontend.cjs
 ```
 
-## 名称输出与语言
+## Name output and language
 
-固定和随机节点都支持 `language=zh/en`，语言随工作流保存。新增第 7 个 `portrait` 输出，仅包含当前素材名称，前 6 个端口顺序不变。内置人像沿用来源中的风格名称；无详细名称时使用发长和参考类型，不编造人物姓名。自定义素材使用用户填写的对应语言名称，未提供译文的自定义文字沿用原文。图库项目链接指向本仓库。
+Both the fixed and the random node support `language=zh/en`, and the language is saved with the workflow. A new 7th `portrait` output contains only the current asset name; the order of the first 6 ports is unchanged. Built-in portraits use the style names from the source; when there is no detailed name, the hair length and reference type are used, and no personal name is invented. Custom assets use the name the user entered for the matching language; custom text without a translation keeps its original text. The gallery's project link points to this repository.
 
-## 删除和替换内置素材
+## Delete and replace built-in assets
 
-- 点击图库顶部 **编辑**，直接勾选卡片，再点击 **删除选中素材**。可以使用原有分类和搜索筛选，也可以全选当前结果；每张素材独立处理，不按名称或来源编号合组。自定义上传不参与内置素材管理。
-- 大图中 **新窗口打开** 下方直接提供 **删除**、**替换**。删除会移除该素材的图片文件并释放空间；替换支持静态 PNG/JPEG/WebP，最多 20 MiB、3200 万像素，保留 ID 和分类等信息，同时更新预览与缩略图。
-- 顶部 **管理内置素材** 只用于更新后的全局处理，不需要重新选图。分别决定以前删除的素材是否继续删除、以前替换的素材是否继续使用替换图，点击 **执行** 后显示删除、替换、保留和失败数量。选择保留内置素材会停止对应的后续操作；文件尚未恢复时会报告失败并保留处理记录，供更新素材后重试。
+- Click **Edit** at the top of the gallery, tick cards directly, and click **Delete selected assets**. You can use the existing category and search filters, or select all current results. Each asset is handled on its own; assets are not grouped by name or source ID. Custom uploads are not part of built-in asset management.
+- Below **Open in new window** in the large view, **Delete** and **Replace** are available directly. Delete removes the asset's image files and frees the space. Replace accepts static PNG/JPEG/WebP up to 20 MiB and 32 million pixels; it keeps the ID, category and other information, and updates the preview and thumbnail.
+- **Manage built-in assets** at the top is only for global handling after an update, and does not require selecting images again. Decide separately whether previously deleted assets should still be deleted and whether previously replaced assets should keep using the replacement image, then click **Run**. After it runs, the counts of deleted, replaced, kept and failed assets are shown. Choosing to keep a built-in asset stops the matching follow-up action. If a file has not been restored yet, the operation reports a failure and keeps the record so it can be retried after the asset is updated.
 
-启动、浏览或更新后都不会自动删除或替换。记录保存在 `ComfyUI/user/portrait_gallery/data/builtin_changes.json`，替换源文件保存在 `ComfyUI/user/portrait_gallery/replacements/<id>/<revision>/`，备份时一起保存。同一服务的客户端共享这些数据。替换源和历史版本会保留；删除工作目录图片不会清理 Git 历史对象。
+Startup, browsing or updating never deletes or replaces anything automatically. Records are saved in `ComfyUI/user/portrait_gallery/data/builtin_changes.json`, and replacement source files are saved in `ComfyUI/user/portrait_gallery/replacements/<id>/<revision>/`. Both are saved together when you back up. Clients of the same service share this data. Replacement sources and older versions are kept. Deleting images from the working directory does not remove Git history objects.
 
-已删除 ID 在固定工作流中会明确报错，并被随机节点跳过；替换沿用原 ID，节点读取新图片。接口只处理登记的内置素材，拒绝符号链接和越界路径。部署后重启 ComfyUI、刷新页面启用新接口；接口尚未加载时新入口隐藏，不影响原有浏览功能。
+A deleted ID shows a clear error in a fixed workflow and is skipped by the random node. A replacement keeps the original ID, and the node reads the new image. The interface only handles registered built-in assets and rejects symbolic links and out-of-bounds paths. After deployment, restart ComfyUI and refresh the page to enable the new interface. Until the interface loads, the new entry is hidden and existing browsing is not affected.
 
-开发接口：`GET /portrait_gallery/manage/summary`；`POST /portrait_gallery/manage/plan` 接受 `{ids, mode}` 或 `{choices: {deleted: "delete" / "keep", replaced: "replace" / "keep"}}`；`POST /portrait_gallery/manage/apply` 接受 `{request, token}`；`POST /portrait_gallery/manage/replacement` 接受 multipart `id`、`image`。
+Developer API: `GET /portrait_gallery/manage/summary`; `POST /portrait_gallery/manage/plan` accepts `{ids, mode}` or `{choices: {deleted: "delete" / "keep", replaced: "replace" / "keep"}}`; `POST /portrait_gallery/manage/apply` accepts `{request, token}`; `POST /portrait_gallery/manage/replacement` accepts multipart `id` and `image`.

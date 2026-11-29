@@ -98,7 +98,7 @@
           "links": []
         }
       ],
-      "title": "Costume Gallery 服装图库 - 选择第一阶段目标服装",
+      "title": "Costume Gallery - Select the stage 1 target costume",
       "properties": {
         "Node name for S&R": "CostumeGallery",
         "ue_properties": {
@@ -216,7 +216,7 @@
           "links": []
         }
       ],
-      "title": "Portrait Gallery 人像图库 - 选择第一阶段目标人物身份",
+      "title": "Portrait Gallery - Select the stage 1 target person identity",
       "properties": {
         "Node name for S&R": "PortraitGallery",
         "ue_properties": {
@@ -286,7 +286,7 @@
           ]
         }
       ],
-      "title": "Load Diffusion Model - 两阶段共用Qwen Image 2.1基础权重",
+      "title": "Load Diffusion Model - Qwen Image 2.1 base weights shared by both stages",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -360,7 +360,7 @@
           ]
         }
       ],
-      "title": "Qwen Image 2.1 Cache - 缓存第一阶段人物与服装参考条件",
+      "title": "Qwen Image 2.1 Cache - Cache stage 1 person and costume reference conditions",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -439,7 +439,7 @@
           ]
         }
       ],
-      "title": "Load CLIP - 加载换脸阶段视觉文本编码器",
+      "title": "Load CLIP - Load the vision-text encoder for the face swap stage",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -504,7 +504,7 @@
           ]
         }
       ],
-      "title": "Load VAE - 加载Qwen Image 2.1图像编解码器",
+      "title": "Load VAE - Load the Qwen Image 2.1 image encoder and decoder",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -644,7 +644,7 @@
           ]
         }
       ],
-      "title": "Text Encode Qwen Image 2.1 - 第一阶段替换人物身份与服装",
+      "title": "Text Encode Qwen Image 2.1 - Stage 1: replace person identity and costume",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -775,7 +775,7 @@
           ]
         }
       ],
-      "title": "KSampler - 第一阶段25步替换人物与服装",
+      "title": "KSampler - Stage 1: replace person and costume in 25 steps",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -852,7 +852,7 @@
           ]
         }
       ],
-      "title": "VAE Decode - 解码第一阶段人物与服装结果",
+      "title": "VAE Decode - Decode the stage 1 person and costume result",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -904,7 +904,7 @@
           "links": []
         }
       ],
-      "title": "Save Image - 保存第一阶段人物与服装结果",
+      "title": "Save Image - Save the stage 1 person and costume result",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -992,7 +992,7 @@
         "image": "h3_bfs_original_teal_character_20261014.png",
         "upload": "image"
       },
-      "title": "Load Image - 第一阶段原始人物图"
+      "title": "Load Image - Stage 1 original person image"
     },
     {
       "id": 109,
@@ -1100,7 +1100,7 @@
           ]
         }
       ],
-      "title": "Text Encode Qwen Image 2.1 - 第二阶段图一为姿势且图二为第一阶段成图",
+      "title": "Text Encode Qwen Image 2.1 - Stage 2: image 1 is the pose, image 2 is the stage 1 result",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -1231,7 +1231,7 @@
           ]
         }
       ],
-      "title": "KSampler - 第二阶段25步按目标姿势编辑人物",
+      "title": "KSampler - Stage 2: edit the person to the target pose in 25 steps",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -1307,7 +1307,7 @@
           ]
         }
       ],
-      "title": "VAE Decode - 解码第二阶段姿势编辑结果",
+      "title": "VAE Decode - Decode the stage 2 pose edit result",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -1359,7 +1359,7 @@
           "links": []
         }
       ],
-      "title": "Save Image - 保存换脸换装后的最终姿势结果",
+      "title": "Save Image - Save the final pose result after face swap and outfit swap",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -1480,7 +1480,7 @@
         "pose_browser": "",
         "pose_preview": ""
       },
-      "title": "Pose Gallery 姿势图库 - 第二阶段目标姿势与相机方向"
+      "title": "Pose Gallery - Stage 2 target pose and camera direction"
     },
     {
       "id": 118,
@@ -1542,7 +1542,7 @@
         "lora_name": "qwen2.1/动作编辑VNCCS_QI2_PoseStudioV2_3294845.safetensors",
         "strength_model": 1.0
       },
-      "title": "Load LoRA - 仅为第二阶段加载PoseStudio姿态编辑适配器"
+      "title": "Load LoRA - Load the PoseStudio pose-editing adapter for stage 2 only"
     },
     {
       "id": 119,
@@ -1595,7 +1595,7 @@
           ]
         }
       ],
-      "title": "Qwen Image 2.1 Cache - 缓存第二阶段姿势与人物双参考条件",
+      "title": "Qwen Image 2.1 Cache - Cache stage 2 pose and person dual-reference conditions",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -1638,9 +1638,9 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "# 第二阶段姿势修复\n\n第一阶段人物和服装替换的输入、提示词及采样参数保持原样。\n第二阶段使用独立分支：基础模型 → PoseStudio V2（强度1）→ 第二阶段缓存 → 采样。\n第二阶段图1连接Pose Gallery，图2连接第一阶段VAE Decode；姿势图决定动作与机位，第一阶段成图决定脸、发型和服装。\n采样保持25步、CFG1、Euler/simple、种子2026103002。\n需要本机已有的 qwen2.1/动作编辑VNCCS_QI2_PoseStudioV2_3294845.safetensors。\n\n实测：仅改提示词仍保留正面站姿；加入姿态适配器后能跟随P003背侧转身、回头与扶腰。复杂手指、遮挡和背面服装细节仍需检查。"
+        "# Stage 2 Pose Fix\n\nThe inputs, prompts and sampling parameters of the stage 1 person and costume replacement are kept unchanged.\nStage 2 uses its own branch: base model → PoseStudio V2 (strength 1) → stage 2 cache → sampler.\nStage 2 image 1 connects to Pose Gallery, image 2 connects to the stage 1 VAE Decode. The pose image sets the action and camera position; the stage 1 result sets the face, hairstyle and costume.\nSampling stays at 25 steps, CFG 1, Euler/simple, seed 2026103002.\nRequires the local file qwen2.1/动作编辑VNCCS_QI2_PoseStudioV2_3294845.safetensors.\n\nTest result: changing only the prompt still kept the front-facing standing pose. Adding the pose adapter let it follow P003's back-facing turn, looking back and hand on hip. Complex fingers, occlusion and back costume details still need checking."
       ],
-      "title": "MarkdownNote - 两阶段输入分工与姿势修复说明"
+      "title": "MarkdownNote - Two-stage input roles and pose fix notes"
     }
   ],
   "links": [
@@ -1856,7 +1856,7 @@
   "groups": [
     {
       "id": 3,
-      "title": "第一阶段：替换人物与服装（保留原参数）",
+      "title": "Stage 1: Replace person and costume (original parameters kept)",
       "bounding": [
         -506.33698001144,
         1714.9410964854044,
@@ -1868,7 +1868,7 @@
     },
     {
       "id": 4,
-      "title": "第二阶段：PoseStudio姿态编辑（姿势图1／第一阶段人物图2）",
+      "title": "Stage 2: PoseStudio pose editing (pose image 1 / stage 1 person image 2)",
       "bounding": [
         70,
         3190,

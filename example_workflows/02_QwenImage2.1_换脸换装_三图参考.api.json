@@ -6,7 +6,7 @@
     },
     "class_type": "CostumeGallery",
     "_meta": {
-      "title": "Costume Gallery 服装图库 - 选择目标服装参考"
+      "title": "Costume Gallery - Select the target costume reference"
     }
   },
   "30": {
@@ -16,7 +16,7 @@
     },
     "class_type": "PortraitGallery",
     "_meta": {
-      "title": "Portrait Gallery 人像图库 - 选择目标面部身份参考"
+      "title": "Portrait Gallery - Select the target face identity reference"
     }
   },
   "31": {
@@ -26,7 +26,7 @@
     },
     "class_type": "UNETLoader",
     "_meta": {
-      "title": "Load Diffusion Model - 加载Qwen Image 2.1基础模型",
+      "title": "Load Diffusion Model - Load the Qwen Image 2.1 base model",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -42,7 +42,7 @@
     },
     "class_type": "QwenImage21Cache",
     "_meta": {
-      "title": "Qwen Image 2.1 Cache - 缓存三图换脸换装参考条件",
+      "title": "Qwen Image 2.1 Cache - Cache the three-image face swap and outfit swap reference conditions",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -55,7 +55,7 @@
     },
     "class_type": "CLIPLoader",
     "_meta": {
-      "title": "Load CLIP - 加载Qwen3-VL视觉文本编码器",
+      "title": "Load CLIP - Load the Qwen3-VL vision-text encoder",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -66,7 +66,7 @@
     },
     "class_type": "VAELoader",
     "_meta": {
-      "title": "Load VAE - 加载Qwen Image 2.1配套VAE",
+      "title": "Load VAE - Load the VAE that matches Qwen Image 2.1",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -99,7 +99,7 @@
     },
     "class_type": "TextEncodeQwenImage21",
     "_meta": {
-      "title": "Text Encode Qwen Image 2.1 - 图一原人物图二服装图三目标人像",
+      "title": "Text Encode Qwen Image 2.1 - Image 1 original person, image 2 costume, image 3 target portrait",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -131,7 +131,7 @@
     },
     "class_type": "KSampler",
     "_meta": {
-      "title": "KSampler - 25步同时替换人物身份与服装",
+      "title": "KSampler - Replace person identity and costume together in 25 steps",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -149,7 +149,7 @@
     },
     "class_type": "VAEDecode",
     "_meta": {
-      "title": "VAE Decode - 解码人物换脸换装结果",
+      "title": "VAE Decode - Decode the person face swap and outfit swap result",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -164,7 +164,7 @@
     },
     "class_type": "SaveImage",
     "_meta": {
-      "title": "Save Image - 保存单阶段三图换脸换装结果",
+      "title": "Save Image - Save the single-stage three-image face swap and outfit swap result",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }
@@ -175,7 +175,7 @@
     },
     "class_type": "LoadImage",
     "_meta": {
-      "title": "Load Image - 选择原始人物与构图参考",
+      "title": "Load Image - Select the original person and composition reference",
       "cnr_id": "comfy-core",
       "ver": "0.43.0"
     }

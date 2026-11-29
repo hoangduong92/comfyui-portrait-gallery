@@ -6,7 +6,7 @@
       "language": "zh"
     },
     "_meta": {
-      "title": "Random Portrait Gallery 随机人像图库 - 每次运行自动抽取人像"
+      "title": "Random Portrait Gallery - Draw a portrait automatically on each run"
     }
   },
   "2": {
@@ -18,7 +18,7 @@
       ]
     },
     "_meta": {
-      "title": "Preview Image - 检查本次随机人像输出"
+      "title": "Preview Image - Check this random portrait output"
     }
   }
 }

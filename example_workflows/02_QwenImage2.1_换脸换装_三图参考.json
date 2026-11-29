@@ -71,7 +71,7 @@
           "links": null
         }
       ],
-      "title": "Costume Gallery 服装图库 - 选择目标服装参考",
+      "title": "Costume Gallery - Select the target costume reference",
       "properties": {
         "Node name for S&R": "CostumeGallery",
         "ue_properties": {
@@ -162,7 +162,7 @@
           "links": null
         }
       ],
-      "title": "Portrait Gallery 人像图库 - 选择目标面部身份参考",
+      "title": "Portrait Gallery - Select the target face identity reference",
       "properties": {
         "Node name for S&R": "PortraitGallery",
         "ue_properties": {
@@ -211,7 +211,7 @@
           ]
         }
       ],
-      "title": "Load Diffusion Model - 加载Qwen Image 2.1基础模型",
+      "title": "Load Diffusion Model - Load the Qwen Image 2.1 base model",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -265,7 +265,7 @@
           ]
         }
       ],
-      "title": "Qwen Image 2.1 Cache - 缓存三图换脸换装参考条件",
+      "title": "Qwen Image 2.1 Cache - Cache the three-image face swap and outfit swap reference conditions",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -313,7 +313,7 @@
           ]
         }
       ],
-      "title": "Load CLIP - 加载Qwen3-VL视觉文本编码器",
+      "title": "Load CLIP - Load the Qwen3-VL vision-text encoder",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -365,7 +365,7 @@
           ]
         }
       ],
-      "title": "Load VAE - 加载Qwen Image 2.1配套VAE",
+      "title": "Load VAE - Load the VAE that matches Qwen Image 2.1",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -462,7 +462,7 @@
           ]
         }
       ],
-      "title": "Text Encode Qwen Image 2.1 - 图一原人物图二服装图三目标人像",
+      "title": "Text Encode Qwen Image 2.1 - Image 1 original person, image 2 costume, image 3 target portrait",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -534,7 +534,7 @@
           ]
         }
       ],
-      "title": "KSampler - 25步同时替换人物身份与服装",
+      "title": "KSampler - Replace person identity and costume together in 25 steps",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -607,7 +607,7 @@
           ]
         }
       ],
-      "title": "VAE Decode - 解码人物换脸换装结果",
+      "title": "VAE Decode - Decode the person face swap and outfit swap result",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -648,7 +648,7 @@
           "links": null
         }
       ],
-      "title": "Save Image - 保存单阶段三图换脸换装结果",
+      "title": "Save Image - Save the single-stage three-image face swap and outfit swap result",
       "properties": {
         "cnr_id": "comfy-core",
         "ver": "0.43.0",
@@ -715,7 +715,7 @@
         "image": "h3_bfs_original_teal_character_20261014.png",
         "upload": "image"
       },
-      "title": "Load Image - 选择原始人物与构图参考"
+      "title": "Load Image - Select the original person and composition reference"
     },
     {
       "id": 105,
@@ -737,9 +737,9 @@
         "Node name for S&R": "MarkdownNote"
       },
       "widgets_values": [
-        "# Qwen Image 2.1 · 三图换脸换装\n\n图1：Load Image 原人物图，保留构图和身体姿态。\n图2：Costume Gallery 目标服装图。\n图3：Portrait Gallery 目标面部身份图。\n\n仅使用一阶段Qwen采样：25步、CFG1、Euler/simple、固定种子2026103002。\n不使用MOSS，不包含第二阶段姿势编辑，不需要PoseStudio LoRA。\n如需换姿势，请使用01号两阶段工作流。\n\n自带参考图在各仓库example_workflows/assets目录，复制到ComfyUI/input/后导入。\n保存结果：output/images/qwen/gallery/results/face_swap_*.png。"
+        "# Qwen Image 2.1 · Three-Image Face Swap and Outfit Swap\n\nImage 1: Load Image original person image, keeps composition and body pose.\nImage 2: Costume Gallery target costume image.\nImage 3: Portrait Gallery target face identity image.\n\nUses single-stage Qwen sampling only: 25 steps, CFG 1, Euler/simple, fixed seed 2026103002.\nDoes not use MOSS, does not include stage 2 pose editing, and does not need the PoseStudio LoRA.\nTo change the pose, use the two-stage workflow 01.\n\nThe bundled reference images are in the example_workflows/assets folder of each repo. Copy them to ComfyUI/input/ before importing.\nSaved results: output/images/qwen/gallery/results/face_swap_*.png."
       ],
-      "title": "MarkdownNote - 三张参考图分工与依赖说明"
+      "title": "MarkdownNote - Roles of the three reference images and dependencies"
     }
   ],
   "links": [
@@ -851,7 +851,7 @@
   "groups": [
     {
       "id": 3,
-      "title": "Qwen Image 2.1：三图换脸换装（单阶段）",
+      "title": "Qwen Image 2.1: Three-Image Face Swap and Outfit Swap (Single Stage)",
       "bounding": [
         -506.33698001144,
         1714.9410964854044,
